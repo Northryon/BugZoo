@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    芽芽商店 · BugZoo 试验场
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #fffcf1;
+      color: #143f2a;
+      font:
+        16px system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 24px;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: #fff;
+      cursor: pointer;
+    }
+    button {
+      background: #24563d;
+      color: white;
+      font-weight: bold;
+    }
+    input {
+      border: 1px solid #c8d8c2;
+      max-width: 100%;
+    }
+    strong {
+      font-size: 24px;
+    }
+    h1 {
+      font-size: 34px;
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .hero {
+      border-radius: 28px;
+      background: #d9ecc6;
+      padding: 32px;
+      margin: 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero img {
+      width: 25%;
+      max-height: 140px;
+      object-fit: contain;
+    }
+    nav {
+      gap: 10px;
+    }
+    .items {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    article {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      flex: 1;
+      box-shadow: 0 3px 14px #1942190c;
+      min-width: 180px;
+    }
+    article span {
+      display: block;
+      font-size: 42px;
+    }
+    footer {
+      justify-content: start;
+      flex-wrap: wrap;
+    }
+    #state {
+      padding: 10px;
+      font-weight: bold;
+      min-height: 40px;
+    }
+    #head {
+      min-width: 420px;
+      white-space: nowrap;
+    }
+    #hint {
+      color: #b4bfaf;
+    }
+    #user {
+      width: 94px;
+    }
+    button:disabled {
+      opacity: 0.6;
+    }
+    .ok #hint {
+      color: #39633c;
+    }
+    .ok #head {
+      min-width: 0;
+      white-space: normal;
+    }
+    .ok #user {
+      width: auto;
+    }
+    .ok * {
+      overflow-wrap: anywhere;
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    .ok nav input {
+      width: 170px;
+    }
+    .ok .hero {
+      gap: 14px;
+    }
+    .ok .hero div {
+      flex: 1;
+      min-width: 190px;
+    }
+  </style>
+  <main>
+    <header id="head">
+      <strong>芽芽商店</strong>
+      <nav>
+        <span id="user">森林访客</span><button id="wish" type="button">收藏</button
+        ><b id="cart">购物车 0</b>
+      </nav>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>今天种点什么？</h1>
+        <span id="hint">每一颗小种子都有自己的季节。</span>
+      </div>
+      <img src="/turtle.webp" alt="园丁小龟" />
+    </section>
+    <nav>
+      <input id="search" type="search" placeholder="搜索种子" aria-label="搜索种子" /><span
+        >本月新品</span
+      ><button type="button" id="help">帮助</button>
+    </nav>
+    <div class="items" role="list" id="products"></div>
+    <footer>
+      <button id="coupon">使用优惠券</button><button id="buy">模拟结算</button><span>本店仅供测试</span>
+    </footer>
+    <div role="status" id="state"></div>
+  </main>
+  <script>
+    const good = location.pathname.endsWith('v2'),
+      $ = (id) => document.getElementById(id),
+      say = (txt) => ($('state').textContent = txt)
+    let n = 0,
+      busy = false,
+      discount = false
+    if (good) {
+      document.body.className = 'ok'
+      $('help').onclick = () => say('选种子 → 加入购物车 → 使用优惠券 → 模拟结算')
+      $('wish').setAttribute('aria-label', '收藏商品')
+    }
+    $('wish').onclick = () => {
+      try {
+        if (good) localStorage.setItem('liked', 'yes')
+        $('wish').textContent = '已收藏'
+        say('已保存')
+      } catch {
+        say('存储空间不足，请重试')
+      }
+    }
+    if (good && localStorage.getItem('liked')) $('wish').textContent = '已收藏'
+    async function add() {
+      if (good && busy) return
+      busy = true
+      say('正在添加…')
+      try {
+        const r = await fetch('/api/cart', { method: 'POST' })
+        if (!r.ok) throw Error('模拟接口失败')
+        n++
+        $('cart').textContent = '购物车 ' + n
+        say('成功加入 ' + n + ' 件')
+      } catch (e) {
+        if (good) say('网络异常，请重试')
+        else throw e
+      } finally {
+        busy = false
+      }
+    }
+    function render() {
+      $('products').replaceChildren()
+      for (let [icon, label, price] of [
+        ['🌻', '向日葵', 12],
+        ['🌱', '罗勒', 18],
+        ['🌷', '郁金香', 25],
+      ]) {
+        if (good && !label.includes($('search').value)) continue
+        let el = document.createElement('article')
+        el.setAttribute('role', 'listitem')
+        el.innerHTML =
+          '<span>' + icon + '</span><p>' + label + '　¥' + price + '</p><button>加入购物车</button>'
+        el.lastChild.onclick = add
+        $('products').append(el)
+      }
+      if (!$('products').children.length) $('products').textContent = '暂时没有匹配的种子'
+    }
+    $('search').oninput = render
+    render()
+    $('coupon').onclick = () => {
+      if (!n) return say('请先选择商品')
+      if (good) {
+        discount = true
+        say('优惠券已生效')
+      }
+    }
+    $('buy').onclick = () => say(n ? (discount ? '订单已确认' : '请先使用优惠券') : '购物车是空的')
+    fetch('/api/list')
+      .then((r) => {
+        if (!r.ok) throw Error('加载失败')
+        return r.json()
+      })
+      .then((list) => {
+        if (good && !list.length) $('products').textContent = '暂时没有商品'
+      })
+      .catch((e) => {
+        if (good) say('暂时无法连接，请重试')
+        else throw e
+      })
+  </script>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "bugzoo-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A pocket zoo for browser QA. Reproduce, explain and retest UI bugs.",
+  "type": "module",
+  "bin": {
+    "bugzoo": "cli.mjs"
+  },
+  "scripts": {
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "qa": "node cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@tabler/icons-react": "^3.59.0",
+    "ipaddr.js": "^2.5.0",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Northryon/BugZoo.git"
+  },
+  "homepage": "https://github.com/Northryon/BugZoo#readme"
+}

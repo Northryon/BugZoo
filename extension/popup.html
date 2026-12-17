@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BugZoo</title>
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 20px;
+        font: 14px/1.6 system-ui;
+        color: #174a30;
+        background: #f8faf5;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        letter-spacing: -1px;
+        margin: 0;
+      }
+      img {
+        width: 50px;
+      }
+      button {
+        display: block;
+        width: 100%;
+        padding: 11px;
+        margin-top: 12px;
+        border: none;
+        border-radius: 12px;
+        color: white;
+        background: #197047;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button + button {
+        color: #1b6142;
+        background: #e4f2df;
+      }
+      small {
+        display: block;
+        margin-top: 15px;
+        color: #62716a;
+        word-break: break-word;
+      }
+      p {
+        white-space: pre-line;
+        background: white;
+        border: 1px solid #e1eadc;
+        border-radius: 12px;
+        padding: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1><img alt="" src="monkey.webp" />BugZoo</h1>
+    <p id="summary">当前页面快速检查，无需连接服务器。</p>
+    <button id="inspect">检查本页</button><button id="open">在本机工作台打开</button>
+    <small>完整检测需要在本机运行 BugZoo。仅传递页面地址，去除登录信息、查询参数与片段。</small>
+    <script src="popup.js"></script>
+  </body>
+</html>

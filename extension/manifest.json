@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "BugZoo · 页面速查",
+  "version": "0.1.0",
+  "description": "在当前标签页本地检查布局和可访问性，并在本机 BugZoo 工作台启动完整测试。",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "BugZoo · 页面速查"
+  }
+}

@@ -1,0 +1,24 @@
+name: Browser QA
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: sudo apt-get install -y fonts-noto-cjk
+      - run: npm test
+        env:
+          ZOO_NO_SANDBOX: '1' # disposable CI runner, local test fixtures only

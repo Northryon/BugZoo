@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.bugzoo/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.webm
+*.zip
+coverage/
+regression.mjs
+playwright-report/
+.DS_Store
+Thumbs.db

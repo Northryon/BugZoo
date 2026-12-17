@@ -1,0 +1,37 @@
+[Unit]
+Description=BugZoo browser QA workbench
+After=network.target
+
+[Service]
+User=bugzoo
+Group=bugzoo
+WorkingDirectory=/opt/bugzoo/app
+ExecStart=/opt/bugzoo/node server.mjs
+EnvironmentFile=/etc/bugzoo.env
+Environment=ZOO_CHROME=/opt/bugzoo/chrome-headless-shell-linux64/chrome-headless-shell
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/bugzoo/pw
+Environment=ZOO_DATA=/var/lib/bugzoo/runs
+Environment=ZOO_CLOUD=1
+Environment=ZOO_PATH=/bugzoo/
+Environment=PORT=4186
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/bugzoo
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+NoNewPrivileges=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+MemoryHigh=450M
+MemoryMax=610M
+CPUQuota=115%
+TasksMax=250
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
